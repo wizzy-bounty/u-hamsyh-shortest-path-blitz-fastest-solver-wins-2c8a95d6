@@ -2,6 +2,7 @@ import os
 from heapq import heappop, heappush
 
 INF = 1 << 62
+FRESH_DIST_LIMIT = 400000
 
 
 def main():
@@ -44,7 +45,7 @@ def main():
                     by_source[s] = [(t, i)]
                 else:
                     lst.append((t, i))
-        fresh = len(by_source) * n < 400000
+        fresh = len(by_source) * n < FRESH_DIST_LIMIT
         dist = [INF] * n
         for s, queries in by_source.items():
             if fresh:
